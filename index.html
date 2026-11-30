@@ -12,7 +12,7 @@
 
         body {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             min-height: 100vh;
             background-color: #f4f4f9;
@@ -33,13 +33,15 @@
             display: flex;
             align-items: center;
             margin-bottom: 20px;
+            gap: 10px;
         }
 
             .form-group label {
-                width: 160px;
+                width: 150px;
                 font-weight: bold;
                 font-size: 16px;
                 color: #000;
+                flex-shrink: 0;
             }
 
             .form-group input {
@@ -53,9 +55,27 @@
             }
 
                 .form-group input[readonly] {
-                    cursor: pointer;
-                    background-color: #fcfcfc;
+                    cursor: default;
+                    background-color: #eef3ef;
+                    user-select: none;
+                    -webkit-user-select: none;
                 }
+
+        .btn-small {
+            background-color: #12557a;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+            .btn-small:hover {
+                background-color: #0d3e5a;
+            }
 
         .button-group {
             display: flex;
@@ -99,18 +119,201 @@
             color: #333;
             min-height: 20px;
         }
+
+        /* Sección inferior de miniaturas */
+        .thumbs-panel {
+            width: 100%;
+            max-width: 750px;
+            background-color: #ffffff;
+            border: 2px solid #000;
+            border-radius: 24px;
+            padding: 20px 25px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .thumbs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .thumbs-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #12557a;
+        }
+
+        .thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+        }
+
+        .thumb-card {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 6px;
+            background: #f8fafc;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.12s, border-color 0.12s;
+        }
+
+            .thumb-card:hover {
+                transform: translateY(-2px);
+                border-color: #12557a;
+            }
+
+            .thumb-card img {
+                width: 100%;
+                height: 95px;
+                object-fit: cover;
+                border-radius: 6px;
+                display: block;
+                background: #000;
+            }
+
+        .thumb-name {
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #334155;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Modales */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 20px;
+            padding: 22px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+            .modal-box.wide {
+                max-width: 620px;
+            }
+
+        .modal-title {
+            margin: 0 0 14px 0;
+            font-size: 18px;
+            color: #12557a;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #000;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2px solid #000;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            background: #12557a;
+            color: #fff;
+        }
+
+            .btn-action.secondary {
+                background: #e2e8f0;
+                color: #0f172a;
+            }
+
+            .btn-action.danger {
+                background: #c92a2a;
+                color: #fff;
+            }
+
+            .btn-action.success {
+                background: #2b8a3e;
+                color: #fff;
+            }
+
+        /* Área de recorte interactivo */
+        .crop-stage {
+            position: relative;
+            width: 100%;
+            max-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .crop-wrapper {
+            position: relative;
+            display: inline-block;
+            user-select: none;
+        }
+
+        #editorPreviewImg {
+            display: block;
+            max-width: 100%;
+            max-height: 390px;
+            object-fit: contain;
+        }
+
+        #cropBox {
+            display: none;
+            position: absolute;
+            border: 2px dashed #00ff88;
+            background: rgba(0, 255, 136, 0.14);
+            cursor: move;
+            box-sizing: border-box;
+        }
+
+        .crop-hint {
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
 
     <div class="card-container">
         <div class="form-group">
-            <label for="driveUrl">carpera Drive</label>
-            <input type="text" id="driveUrl" value="https://drive.google.com/drive/folders/1yoS_hM1Ul6qS7REUO20MHiKbVmCvRC-K">
+            <label for="driveUrlDisplay">carpeta Drive</label>
+            <input type="text" id="driveUrlDisplay" value="••••••••••••••••••••••••" readonly oncopy="return false;" oncut="return false;" oncontextmenu="return false;">
+            <button type="button" class="btn-small" onclick="abrirModalCarpeta()">Cambiar</button>
         </div>
 
         <div class="form-group">
-            <label for="localFolder">carpera Local</label>
+            <label for="localFolder">carpeta Local</label>
             <input type="text" id="localFolder" value="C:\Users\upernom04\Documents\COMPARTIDA" readonly onclick="selectLocalDirectory()" title="Haz clic para seleccionar la carpeta local en tu PC">
         </div>
 
@@ -122,192 +325,524 @@
         <div id="status"></div>
     </div>
 
+    <!-- Miniaturas de fotos encontradas en Drive -->
+    <div class="thumbs-panel">
+        <div class="thumbs-header">
+            <span class="thumbs-title" id="thumbsCount">Miniaturas en Drive (0)</span>
+            <button type="button" class="btn-small" id="btnRefreshThumbs" onclick="cargarMiniaturas()">Actualizar miniaturas</button>
+        </div>
+        <div class="thumbs-grid" id="thumbsGrid">
+            <div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">Cargando miniaturas...</div>
+        </div>
+    </div>
+
+    <!-- Pestaña / Modal para cambiar la carpeta Drive -->
+    <div class="modal-backdrop" id="folderModal">
+        <div class="modal-box">
+            <h3 class="modal-title">Cambiar carpeta de Google Drive</h3>
+            <p style="font-size: 13px; color: #475569; margin-top: 0;">Ingresa la nueva URL o ID de carpeta. Por seguridad no se muestra la ruta anterior.</p>
+            <input type="text" id="newDriveUrlInput" class="modal-input" placeholder="Pega aquí la nueva URL o ID de carpeta...">
+            <div class="modal-actions">
+                <button type="button" class="btn-action secondary" onclick="cerrarModalCarpeta()">Cancelar</button>
+                <button type="button" class="btn-action success" onclick="guardarNuevaCarpeta()">Guardar carpeta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de edición: Girar, Recortar y Borrar -->
+    <div class="modal-backdrop" id="editorModal">
+        <div class="modal-box wide">
+            <h3 class="modal-title" id="editorTitle">Editar imagen</h3>
+
+            <div class="crop-stage">
+                <div class="crop-wrapper" id="cropWrapper">
+                    <img id="editorPreviewImg" alt="Vista previa">
+                    <div id="cropBox"></div>
+                </div>
+            </div>
+
+            <div class="crop-hint" id="cropHint">
+                Usa <strong>Girar 90°</strong> si está de cabeza, o <strong>Recortar bordes</strong> para arrastrar el marco sobre la zona que deseas conservar (por ejemplo, de hombros hacia arriba) y luego <strong>Aplicar recorte</strong>.
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-action secondary" onclick="girarImagen(90)">Girar 90°</button>
+                <button type="button" class="btn-action secondary" id="btnToggleCrop" onclick="alternarRecorte()">Recortar bordes</button>
+                <button type="button" class="btn-action success" id="btnApplyCrop" style="display:none;" onclick="aplicarRecorte()">Aplicar recorte</button>
+                <button type="button" class="btn-action" id="btnSaveEdit" onclick="guardarCambiosEnDrive()">Guardar en Drive</button>
+                <button type="button" class="btn-action danger" id="btnDeleteSingle" onclick="borrarImagenActual()">Borrar</button>
+                <button type="button" class="btn-action secondary" onclick="cerrarEditor()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-            const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIpHyRtAbQycFdy-rvmVIBJuD-Bt3KLeMsiQAHDoaPDrtfWb6TXrIh6VBzQWY4XOYq/exec';
+                const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx_xugTeL6g_kQTYK6mjtM3nz7sS8FdBYR_q_QE1JCoeup_SqrKnDZIR1Ld9BUtKFoi/exec';
+                const DEFAULT_DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1yoS_hM1Ul6qS7REUO20MHiKbVmCvRC-K';
+                const STORAGE_DRIVE_KEY = 'drive_folder_oculto_v1';
 
-            let localDirectoryHandle = null;
+                let localDirectoryHandle = null;
+                let currentFilesCache = [];
+                let activeFileObj = null;
+                let workingDataUrl = null;
+                let cropModeActive = false;
 
-            async function selectLocalDirectory() {
-              try {
-                if ('showDirectoryPicker' in window) {
-                  localDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-                  document.getElementById('localFolder').value = localDirectoryHandle.name;
-                  showStatus(`Carpeta local seleccionada: ${localDirectoryHandle.name}`);
-                } else {
-                  alert('Tu navegador no soporta el selector directo de carpetas. Se utilizarán descargas estándar.');
-                }
-              } catch (err) {
-                if (err.name !== 'AbortError') {
-                  console.log('Selección cancelada o no permitida', err);
-                }
-              }
-            }
-
-            // Asegura permiso de escritura mientras hay activación del usuario (al hacer clic)
-            async function asegurarPermisoCarpeta() {
-              if (!('showDirectoryPicker' in window)) return null;
-
-              if (!localDirectoryHandle) {
-                localDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-                document.getElementById('localFolder').value = localDirectoryHandle.name;
-              }
-
-              const opts = { mode: 'readwrite' };
-              if (localDirectoryHandle.queryPermission) {
-                const estado = await localDirectoryHandle.queryPermission(opts);
-                if (estado !== 'granted') {
-                  const solicitado = await localDirectoryHandle.requestPermission(opts);
-                  if (solicitado !== 'granted') {
-                    throw new Error('No se otorgó permiso de escritura a la carpeta local.');
-                  }
-                }
-              }
-              return localDirectoryHandle;
-            }
-
-            function descargarArchivoFallback(byteArray, mimeType, fileName) {
-              const blob = new Blob([byteArray], { type: mimeType });
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = fileName;
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              URL.revokeObjectURL(url);
-            }
-
-            function showStatus(message, isError = false) {
-              const statusDiv = document.getElementById('status');
-              statusDiv.textContent = message;
-              statusDiv.style.color = isError ? '#d9534f' : '#2e7d32';
-            }
-
-            function base64ToUint8Array(base64) {
-              const binaryString = window.atob(base64);
-              const len = binaryString.length;
-              const bytes = new Uint8Array(len);
-              for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-              }
-              return bytes;
-            }
-
-            async function exportToPC() {
-              const driveUrl = document.getElementById('driveUrl').value.trim();
-              if (!driveUrl) {
-                alert('Por favor ingresa la URL de la carpeta de Google Drive.');
-                return;
-              }
-
-              document.getElementById('btnExport').disabled = true;
-
-              try {
-                // 1. Pedir / renovar permiso de carpeta INMEDIATAMENTE al hacer clic (con user activation activa)
-                let dirHandle = null;
-                if ('showDirectoryPicker' in window) {
-                  dirHandle = await asegurarPermisoCarpeta();
+                function getActiveDriveUrl() {
+                    return localStorage.getItem(STORAGE_DRIVE_KEY) || DEFAULT_DRIVE_FOLDER;
                 }
 
-                // 2. Consultar archivos a Apps Script
-                showStatus('Obteniendo imágenes desde Google Drive...');
-                const response = await fetch(`${APPS_SCRIPT_URL}?action=getFiles&folderUrl=${encodeURIComponent(driveUrl)}`);
-                const data = await response.json();
-
-                if (data.status !== 'success') {
-                  throw new Error(data.message || 'Error al obtener archivos');
+                function setActiveDriveUrl(newUrl) {
+                    localStorage.setItem(STORAGE_DRIVE_KEY, newUrl.trim());
+                    document.getElementById('driveUrlDisplay').value = '••••••••••••••••••••••••';
                 }
 
-                const files = data.files;
-                if (files.length === 0) {
-                  showStatus('No se encontraron imágenes en la carpeta indicada.');
-                  return;
+                window.onload = () => {
+                    setActiveDriveUrl(getActiveDriveUrl());
+                    cargarMiniaturas();
+                };
+
+                // --- Modal cambiar carpeta Drive ---
+                function abrirModalCarpeta() {
+                    document.getElementById('newDriveUrlInput').value = '';
+                    document.getElementById('folderModal').style.display = 'flex';
+                    document.getElementById('newDriveUrlInput').focus();
                 }
 
-                showStatus(`Procesando ${files.length} imágenes...`);
+                function cerrarModalCarpeta() {
+                    document.getElementById('folderModal').style.display = 'none';
+                }
 
-                const nameCountMap = {};
-
-                for (let file of files) {
-                  let nameKey = file.baseName;
-
-                  if (!nameCountMap[nameKey]) {
-                    nameCountMap[nameKey] = 1;
-                  } else {
-                    nameCountMap[nameKey]++;
-                  }
-
-                  const count = nameCountMap[nameKey];
-                  const finalFileName = count === 1
-                    ? `${file.baseName}${file.extension}`
-                    : `${file.baseName} (${count - 1})${file.extension}`;
-
-                  const byteArray = base64ToUint8Array(file.base64);
-
-                  if (dirHandle) {
-                    try {
-                      const fileHandle = await dirHandle.getFileHandle(finalFileName, { create: true });
-                      const writable = await fileHandle.createWritable();
-                      await writable.write(byteArray);
-                      await writable.close();
-                    } catch (writeErr) {
-                      // Si el navegador revocó el permiso a mitad del proceso, usar descarga estándar
-                      console.warn('Fallback a descarga estándar:', writeErr);
-                      descargarArchivoFallback(byteArray, file.mimeType, finalFileName);
+                function guardarNuevaCarpeta() {
+                    const val = document.getElementById('newDriveUrlInput').value.trim();
+                    if (!val) {
+                        alert('Ingresa una URL o ID de carpeta válido.');
+                        return;
                     }
-                  } else {
-                    descargarArchivoFallback(byteArray, file.mimeType, finalFileName);
-                  }
+                    setActiveDriveUrl(val);
+                    cerrarModalCarpeta();
+                    showStatus('Carpeta de Drive actualizada. Cargando miniaturas...');
+                    cargarMiniaturas();
                 }
 
-                showStatus(`¡Éxito! Se exportaron ${files.length} imágenes a la carpeta local.`);
-              } catch (err) {
-                if (err.name === 'AbortError') {
-                  showStatus('Selección de carpeta cancelada.', true);
-                } else {
-                  showStatus(`Error: ${err.message}`, true);
+                // --- Carpeta local y exportación ---
+                async function selectLocalDirectory() {
+                    try {
+                        if ('showDirectoryPicker' in window) {
+                            localDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                            document.getElementById('localFolder').value = localDirectoryHandle.name;
+                            showStatus(`Carpeta local seleccionada: ${localDirectoryHandle.name}`);
+                        } else {
+                            alert('Tu navegador no soporta el selector directo de carpetas. Se utilizarán descargas estándar.');
+                        }
+                    } catch (err) {
+                        if (err.name !== 'AbortError') {
+                            console.log('Selección cancelada o no permitida', err);
+                        }
+                    }
                 }
-              } finally {
-                document.getElementById('btnExport').disabled = false;
-              }
-            }
 
-            async function deleteDriveImages() {
-              const driveUrl = document.getElementById('driveUrl').value.trim();
-              if (!driveUrl) {
-                alert('Por favor ingresa la URL de la carpeta de Google Drive.');
-                return;
-              }
+                async function asegurarPermisoCarpeta() {
+                    if (!('showDirectoryPicker' in window)) return null;
 
-              if (!confirm('¿Estás seguro de que deseas eliminar todas las imágenes de la carpeta de Google Drive?')) {
-                return;
-              }
+                    if (!localDirectoryHandle) {
+                        localDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                        document.getElementById('localFolder').value = localDirectoryHandle.name;
+                    }
 
-              showStatus('Borrando imágenes de Google Drive...');
-              document.getElementById('btnDelete').disabled = true;
-
-              try {
-                const response = await fetch(APPS_SCRIPT_URL, {
-                  method: 'POST',
-                  body: JSON.stringify({
-                    action: 'deleteFiles',
-                    folderUrl: driveUrl
-                  })
-                });
-
-                const data = await response.json();
-
-                if (data.status === 'success') {
-                  showStatus(`Se borraron ${data.deletedCount} imágenes de la carpeta de Drive.`);
-                } else {
-                  throw new Error(data.message);
+                    const opts = { mode: 'readwrite' };
+                    if (localDirectoryHandle.queryPermission) {
+                        const estado = await localDirectoryHandle.queryPermission(opts);
+                        if (estado !== 'granted') {
+                            const solicitado = await localDirectoryHandle.requestPermission(opts);
+                            if (solicitado !== 'granted') {
+                                throw new Error('No se otorgó permiso de escritura a la carpeta local.');
+                            }
+                        }
+                    }
+                    return localDirectoryHandle;
                 }
-              } catch (err) {
-                showStatus(`Error al borrar imágenes: ${err.message}`, true);
-              } finally {
-                document.getElementById('btnDelete').disabled = false;
-              }
-            }
+
+                function descargarArchivoFallback(byteArray, mimeType, fileName) {
+                    const blob = new Blob([byteArray], { type: mimeType });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }
+
+                function showStatus(message, isError = false) {
+                    const statusDiv = document.getElementById('status');
+                    statusDiv.textContent = message;
+                    statusDiv.style.color = isError ? '#d9534f' : '#2e7d32';
+                }
+
+                function base64ToUint8Array(base64) {
+                    const binaryString = window.atob(base64);
+                    const len = binaryString.length;
+                    const bytes = new Uint8Array(len);
+                    for (let i = 0; i < len; i++) {
+                        bytes[i] = binaryString.charCodeAt(i);
+                    }
+                    return bytes;
+                }
+
+                async function fetchDriveFiles() {
+                    const driveUrl = getActiveDriveUrl().trim();
+                    if (!driveUrl) throw new Error('No hay carpeta de Drive configurada.');
+                    const response = await fetch(`${APPS_SCRIPT_URL}?action=getFiles&folderUrl=${encodeURIComponent(driveUrl)}`);
+                    const data = await response.json();
+                    if (data.status !== 'success') {
+                        throw new Error(data.message || 'Error al obtener archivos');
+                    }
+                    currentFilesCache = data.files || [];
+                    return currentFilesCache;
+                }
+
+                async function cargarMiniaturas() {
+                    const grid = document.getElementById('thumbsGrid');
+                    const title = document.getElementById('thumbsCount');
+                    const btn = document.getElementById('btnRefreshThumbs');
+                    btn.disabled = true;
+                    grid.innerHTML = '<div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">Consultando imágenes en Drive...</div>';
+
+                    try {
+                        const files = await fetchDriveFiles();
+                        title.textContent = `Miniaturas en Drive (${files.length})`;
+                        grid.innerHTML = '';
+
+                        if (files.length === 0) {
+                            grid.innerHTML = '<div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">No hay imágenes en la carpeta.</div>';
+                            return;
+                        }
+
+                        files.forEach(file => {
+                            const card = document.createElement('div');
+                            card.className = 'thumb-card';
+                            card.onclick = () => abrirEditor(file);
+
+                            const img = document.createElement('img');
+                            img.src = `data:${file.mimeType};base64,${file.base64}`;
+                            img.alt = file.originalName;
+
+                            const label = document.createElement('div');
+                            label.className = 'thumb-name';
+                            label.textContent = file.originalName;
+                            label.title = file.originalName;
+
+                            card.appendChild(img);
+                            card.appendChild(label);
+                            grid.appendChild(card);
+                        });
+                    } catch (err) {
+                        title.textContent = 'Miniaturas en Drive (0)';
+                        grid.innerHTML = `<div style="grid-column: 1 / -1; font-size: 13px; color: #c92a2a;">Error al cargar miniaturas: ${err.message}</div>`;
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+
+                async function exportToPC() {
+                    const driveUrl = getActiveDriveUrl().trim();
+                    if (!driveUrl) {
+                        alert('Configura primero la carpeta de Google Drive.');
+                        return;
+                    }
+
+                    document.getElementById('btnExport').disabled = true;
+
+                    try {
+                        let dirHandle = null;
+                        if ('showDirectoryPicker' in window) {
+                            dirHandle = await asegurarPermisoCarpeta();
+                        }
+
+                        showStatus('Obteniendo imágenes desde Google Drive...');
+                        const files = await fetchDriveFiles();
+
+                        if (files.length === 0) {
+                            showStatus('No se encontraron imágenes en la carpeta indicada.');
+                            return;
+                        }
+
+                        showStatus(`Procesando ${files.length} imágenes...`);
+                        const nameCountMap = {};
+
+                        for (let file of files) {
+                            let nameKey = file.baseName;
+                            if (!nameCountMap[nameKey]) {
+                                nameCountMap[nameKey] = 1;
+                            } else {
+                                nameCountMap[nameKey]++;
+                            }
+
+                            const count = nameCountMap[nameKey];
+                            const finalFileName = count === 1
+                                ? `${file.baseName}${file.extension}`
+                                : `${file.baseName} (${count - 1})${file.extension}`;
+
+                            const byteArray = base64ToUint8Array(file.base64);
+
+                            if (dirHandle) {
+                                try {
+                                    const fileHandle = await dirHandle.getFileHandle(finalFileName, { create: true });
+                                    const writable = await fileHandle.createWritable();
+                                    await writable.write(byteArray);
+                                    await writable.close();
+                                } catch (writeErr) {
+                                    descargarArchivoFallback(byteArray, file.mimeType, finalFileName);
+                                }
+                            } else {
+                                descargarArchivoFallback(byteArray, file.mimeType, finalFileName);
+                            }
+                        }
+
+                        showStatus(`¡Éxito! Se exportaron ${files.length} imágenes a la carpeta local.`);
+                        cargarMiniaturas();
+                    } catch (err) {
+                        if (err.name === 'AbortError') {
+                            showStatus('Selección de carpeta cancelada.', true);
+                        } else {
+                            showStatus(`Error: ${err.message}`, true);
+                        }
+                    } finally {
+                        document.getElementById('btnExport').disabled = false;
+                    }
+                }
+
+                async function deleteDriveImages() {
+                    const driveUrl = getActiveDriveUrl().trim();
+                    if (!driveUrl) {
+                        alert('Configura primero la carpeta de Google Drive.');
+                        return;
+                    }
+
+                    if (!confirm('¿Estás seguro de que deseas eliminar todas las imágenes de la carpeta de Google Drive?')) {
+                        return;
+                    }
+
+                    showStatus('Borrando imágenes de Google Drive...');
+                    document.getElementById('btnDelete').disabled = true;
+
+                    try {
+                        const response = await fetch(APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                action: 'deleteFiles',
+                                folderUrl: driveUrl
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.status === 'success') {
+                            showStatus(`Se borraron ${data.deletedCount} imágenes de la carpeta de Drive.`);
+                            cargarMiniaturas();
+                        } else {
+                            throw new Error(data.message);
+                        }
+                    } catch (err) {
+                        showStatus(`Error al borrar imágenes: ${err.message}`, true);
+                    } finally {
+                        document.getElementById('btnDelete').disabled = false;
+                    }
+                }
+
+                // --- Editor de imagen: Girar, Recortar y Borrar ---
+                function abrirEditor(file) {
+                    activeFileObj = file;
+                    workingDataUrl = `data:${file.mimeType};base64,${file.base64}`;
+                    cropModeActive = false;
+                    document.getElementById('cropBox').style.display = 'none';
+                    document.getElementById('btnApplyCrop').style.display = 'none';
+                    document.getElementById('editorTitle').textContent = `Editar: ${file.originalName}`;
+                    document.getElementById('editorPreviewImg').src = workingDataUrl;
+                    document.getElementById('editorModal').style.display = 'flex';
+                }
+
+                function cerrarEditor() {
+                    cropModeActive = false;
+                    document.getElementById('cropBox').style.display = 'none';
+                    document.getElementById('btnApplyCrop').style.display = 'none';
+                    document.getElementById('editorModal').style.display = 'none';
+                    activeFileObj = null;
+                    workingDataUrl = null;
+                }
+
+                function girarImagen(grados) {
+                    if (!workingDataUrl) return;
+                    cropModeActive = false;
+                    document.getElementById('cropBox').style.display = 'none';
+                    document.getElementById('btnApplyCrop').style.display = 'none';
+
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const rad = (grados * Math.PI) / 180;
+                        const swap = Math.abs(grados) % 180 === 90;
+                        canvas.width = swap ? img.height : img.width;
+                        canvas.height = swap ? img.width : img.height;
+
+                        const ctx = canvas.getContext('2d');
+                        ctx.translate(canvas.width / 2, canvas.height / 2);
+                        ctx.rotate(rad);
+                        ctx.drawImage(img, -img.width / 2, -img.height / 2);
+
+                        workingDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                        document.getElementById('editorPreviewImg').src = workingDataUrl;
+                    };
+                    img.src = workingDataUrl;
+                }
+
+                function alternarRecorte() {
+                    const box = document.getElementById('cropBox');
+                    const img = document.getElementById('editorPreviewImg');
+                    const btnApply = document.getElementById('btnApplyCrop');
+
+                    cropModeActive = !cropModeActive;
+                    if (!cropModeActive) {
+                        box.style.display = 'none';
+                        btnApply.style.display = 'none';
+                        return;
+                    }
+
+                    const w = img.clientWidth;
+                    const h = img.clientHeight;
+                    box.style.display = 'block';
+                    box.style.left = Math.round(w * 0.12) + 'px';
+                    box.style.top = Math.round(h * 0.08) + 'px';
+                    box.style.width = Math.round(w * 0.76) + 'px';
+                    box.style.height = Math.round(h * 0.65) + 'px';
+                    btnApply.style.display = 'inline-block';
+                }
+
+                // Arrastrar caja de recorte
+                (function initCropDrag() {
+                    let dragging = false;
+                    let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+                    document.addEventListener('mousedown', (e) => {
+                        const box = document.getElementById('cropBox');
+                        if (e.target === box && cropModeActive) {
+                            dragging = true;
+                            startX = e.clientX;
+                            startY = e.clientY;
+                            origLeft = parseInt(box.style.left || '0', 10);
+                            origTop = parseInt(box.style.top || '0', 10);
+                            e.preventDefault();
+                        }
+                    });
+
+                    document.addEventListener('mousemove', (e) => {
+                        if (!dragging) return;
+                        const box = document.getElementById('cropBox');
+                        const img = document.getElementById('editorPreviewImg');
+                        const maxLeft = Math.max(0, img.clientWidth - box.offsetWidth);
+                        const maxTop = Math.max(0, img.clientHeight - box.offsetHeight);
+
+                        const nextLeft = Math.min(maxLeft, Math.max(0, origLeft + (e.clientX - startX)));
+                        const nextTop = Math.min(maxTop, Math.max(0, origTop + (e.clientY - startY)));
+                        box.style.left = nextLeft + 'px';
+                        box.style.top = nextTop + 'px';
+                    });
+
+                    document.addEventListener('mouseup', () => {
+                        dragging = false;
+                    });
+                })();
+
+                function aplicarRecorte() {
+                    const box = document.getElementById('cropBox');
+                    const imgEl = document.getElementById('editorPreviewImg');
+                    if (!workingDataUrl || box.style.display === 'none') return;
+
+                    const realImg = new Image();
+                    realImg.onload = () => {
+                        const scaleX = realImg.naturalWidth / imgEl.clientWidth;
+                        const scaleY = realImg.naturalHeight / imgEl.clientHeight;
+
+                        const sx = Math.round(parseInt(box.style.left || '0', 10) * scaleX);
+                        const sy = Math.round(parseInt(box.style.top || '0', 10) * scaleY);
+                        const sw = Math.max(10, Math.round(box.offsetWidth * scaleX));
+                        const sh = Math.max(10, Math.round(box.offsetHeight * scaleY));
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = sw;
+                        canvas.height = sh;
+                        canvas.getContext('2d').drawImage(realImg, sx, sy, sw, sh, 0, 0, sw, sh);
+
+                        workingDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                        imgEl.src = workingDataUrl;
+                        cropModeActive = false;
+                        box.style.display = 'none';
+                        document.getElementById('btnApplyCrop').style.display = 'none';
+                    };
+                    realImg.src = workingDataUrl;
+                }
+
+                async function guardarCambiosEnDrive() {
+                    if (!activeFileObj || !workingDataUrl) return;
+                    const btnSave = document.getElementById('btnSaveEdit');
+                    btnSave.disabled = true;
+                    showStatus('Guardando imagen editada en Drive...');
+
+                    try {
+                        const base64Clean = workingDataUrl.split(',')[1];
+                        const response = await fetch(APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                action: 'updateFileImage',
+                                folderUrl: getActiveDriveUrl(),
+                                fileId: activeFileObj.id,
+                                fileName: activeFileObj.originalName,
+                                base64: base64Clean,
+                                mimeType: 'image/jpeg'
+                            })
+                        });
+                        const data = await response.json();
+                        if (data.status !== 'success') throw new Error(data.message);
+
+                        cerrarEditor();
+                        showStatus('Imagen actualizada en Google Drive.');
+                        await cargarMiniaturas();
+                    } catch (err) {
+                        alert('Error al guardar en Drive: ' + err.message);
+                    } finally {
+                        btnSave.disabled = false;
+                    }
+                }
+
+                async function borrarImagenActual() {
+                    if (!activeFileObj) return;
+                    if (!confirm(`¿Borrar "${activeFileObj.originalName}" de Google Drive?`)) return;
+
+                    const btnDel = document.getElementById('btnDeleteSingle');
+                    btnDel.disabled = true;
+                    showStatus('Borrando imagen...');
+
+                    try {
+                        const response = await fetch(APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                action: 'deleteSingleFile',
+                                fileId: activeFileObj.id
+                            })
+                        });
+                        const data = await response.json();
+                        if (data.status !== 'success') throw new Error(data.message);
+
+                        cerrarEditor();
+                        showStatus('Imagen eliminada de Google Drive.');
+                        await cargarMiniaturas();
+                    } catch (err) {
+                        alert('Error al borrar imagen: ' + err.message);
+                    } finally {
+                        btnDel.disabled = false;
+                    }
+                }
     </script>
 </body>
 </html>
