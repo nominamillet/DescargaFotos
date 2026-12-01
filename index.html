@@ -136,8 +136,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .thumbs-title {
@@ -146,38 +147,116 @@
             color: #12557a;
         }
 
+        .thumbs-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .legend-bar {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #334155;
+            margin-bottom: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .swatch-downloaded {
+            width: 14px;
+            height: 14px;
+            border: 3px solid #d9534f;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .swatch-pending {
+            width: 14px;
+            height: 14px;
+            border: 3px solid #2b8a3e;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
         .thumbs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
             gap: 12px;
         }
 
         .thumb-card {
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
+            position: relative;
+            border: 3px solid #2b8a3e; /* Verde por defecto = pendiente */
+            border-radius: 12px;
             padding: 6px;
             background: #f8fafc;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.12s, border-color 0.12s;
+            transition: transform 0.12s, box-shadow 0.12s;
         }
+
+            .thumb-card.downloaded {
+                border-color: #d9534f; /* Rojo = ya descargada */
+            }
+
+            .thumb-card.selected {
+                box-shadow: 0 0 0 3px #12557a;
+                background: #e6f2f8;
+            }
 
             .thumb-card:hover {
                 transform: translateY(-2px);
-                border-color: #12557a;
             }
 
-            .thumb-card img {
-                width: 100%;
-                height: 95px;
-                object-fit: cover;
-                border-radius: 6px;
-                display: block;
-                background: #000;
-            }
+        .thumb-check {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .thumb-card img {
+            width: 100%;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            background: #000;
+        }
+
+        .thumb-badge {
+            margin-top: 5px;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .badge-downloaded {
+            background: #ffe3e3;
+            color: #c92a2a;
+        }
+
+        .badge-pending {
+            background: #d3f9d8;
+            color: #2b8a3e;
+        }
 
         .thumb-name {
-            margin-top: 6px;
+            margin-top: 4px;
             font-size: 11px;
             font-weight: 600;
             color: #334155;
@@ -278,6 +357,7 @@
             position: relative;
             display: inline-block;
             user-select: none;
+            touch-action: none;
         }
 
         #editorPreviewImg {
@@ -294,6 +374,20 @@
             background: rgba(0, 255, 136, 0.14);
             cursor: move;
             box-sizing: border-box;
+            min-width: 40px;
+            min-height: 40px;
+        }
+
+        #cropResizeHandle {
+            position: absolute;
+            right: -7px;
+            bottom: -7px;
+            width: 18px;
+            height: 18px;
+            background: #00ff88;
+            border: 2px solid #000;
+            border-radius: 4px;
+            cursor: nwse-resize;
         }
 
         .crop-hint {
@@ -329,7 +423,15 @@
     <div class="thumbs-panel">
         <div class="thumbs-header">
             <span class="thumbs-title" id="thumbsCount">Miniaturas en Drive (0)</span>
-            <button type="button" class="btn-small" id="btnRefreshThumbs" onclick="cargarMiniaturas()">Actualizar miniaturas</button>
+            <div class="thumbs-controls">
+                <button type="button" class="btn-small" id="btnSelectAll" onclick="alternarSeleccionTodas()">Seleccionar todas</button>
+                <button type="button" class="btn-small" id="btnRefreshThumbs" onclick="cargarMiniaturas()">Actualizar miniaturas</button>
+            </div>
+        </div>
+        <div class="legend-bar">
+            <span class="legend-item"><span class="swatch-downloaded"></span> Ya descargada</span>
+            <span class="legend-item"><span class="swatch-pending"></span> Pendiente por descargar</span>
+            <span id="selectedCounter" style="margin-left:auto; font-weight:bold; color:#12557a;">Seleccionadas: 0</span>
         </div>
         <div class="thumbs-grid" id="thumbsGrid">
             <div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">Cargando miniaturas...</div>
@@ -357,12 +459,14 @@
             <div class="crop-stage">
                 <div class="crop-wrapper" id="cropWrapper">
                     <img id="editorPreviewImg" alt="Vista previa">
-                    <div id="cropBox"></div>
+                    <div id="cropBox">
+                        <div id="cropResizeHandle" title="Arrastra para ajustar el tamaño"></div>
+                    </div>
                 </div>
             </div>
 
             <div class="crop-hint" id="cropHint">
-                Usa <strong>Girar 90°</strong> si está de cabeza, o <strong>Recortar bordes</strong> para arrastrar el marco sobre la zona que deseas conservar (por ejemplo, de hombros hacia arriba) y luego <strong>Aplicar recorte</strong>.
+                Usa <strong>Girar 90°</strong> si está de cabeza, o <strong>Recortar bordes</strong>: arrastra el cuadro verde para moverlo y usa la <strong>esquina inferior derecha</strong> para ajustar su tamaño, luego pulsa <strong>Aplicar recorte</strong>.
             </div>
 
             <div class="modal-actions">
@@ -377,12 +481,14 @@
     </div>
 
     <script>
-                const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx_xugTeL6g_kQTYK6mjtM3nz7sS8FdBYR_q_QE1JCoeup_SqrKnDZIR1Ld9BUtKFoi/exec';
+                const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuH4F5SV_gJRyl_hT8zZbdOV1Y4dS2rdASyqnjZAFnUZxYrZeo0_UkaMTbmjqN3rpr/exec';
                 const DEFAULT_DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1yoS_hM1Ul6qS7REUO20MHiKbVmCvRC-K';
                 const STORAGE_DRIVE_KEY = 'drive_folder_oculto_v1';
+                const STORAGE_DOWNLOADED_KEY = 'drive_fotos_descargadas_v1';
 
                 let localDirectoryHandle = null;
                 let currentFilesCache = [];
+                let selectedFileIds = new Set();
                 let activeFileObj = null;
                 let workingDataUrl = null;
                 let cropModeActive = false;
@@ -394,6 +500,47 @@
                 function setActiveDriveUrl(newUrl) {
                     localStorage.setItem(STORAGE_DRIVE_KEY, newUrl.trim());
                     document.getElementById('driveUrlDisplay').value = '••••••••••••••••••••••••';
+                }
+
+                // --- Control de imágenes ya descargadas (marco rojo / verde) ---
+                function obtenerMapaDescargadas() {
+                    try {
+                        return JSON.parse(localStorage.getItem(STORAGE_DOWNLOADED_KEY) || '{}');
+                    } catch (e) {
+                        return {};
+                    }
+                }
+
+                function guardarMapaDescargadas(mapa) {
+                    localStorage.setItem(STORAGE_DOWNLOADED_KEY, JSON.stringify(mapa));
+                }
+
+                function claveCarpetaDescarga() {
+                    return encodeURIComponent(getActiveDriveUrl().trim());
+                }
+
+                function esDescargada(file) {
+                    const mapa = obtenerMapaDescargadas();
+                    const lista = mapa[claveCarpetaDescarga()] || [];
+                    return lista.includes(file.originalName) || lista.includes(file.id);
+                }
+
+                function marcarComoDescargada(file) {
+                    const mapa = obtenerMapaDescargadas();
+                    const key = claveCarpetaDescarga();
+                    const set = new Set(mapa[key] || []);
+                    set.add(file.originalName);
+                    set.add(file.id);
+                    mapa[key] = Array.from(set);
+                    guardarMapaDescargadas(mapa);
+                }
+
+                function marcarComoPendiente(file) {
+                    const mapa = obtenerMapaDescargadas();
+                    const key = claveCarpetaDescarga();
+                    const lista = (mapa[key] || []).filter(item => item !== file.originalName && item !== file.id);
+                    mapa[key] = lista;
+                    guardarMapaDescargadas(mapa);
                 }
 
                 window.onload = () => {
@@ -502,43 +649,111 @@
                     return currentFilesCache;
                 }
 
-                async function cargarMiniaturas() {
+                function actualizarContadorSeleccion() {
+                    document.getElementById('selectedCounter').textContent = `Seleccionadas: ${selectedFileIds.size}`;
+                    const btnAll = document.getElementById('btnSelectAll');
+                    if (currentFilesCache.length > 0 && selectedFileIds.size === currentFilesCache.length) {
+                        btnAll.textContent = 'Quitar selección';
+                    } else {
+                        btnAll.textContent = 'Seleccionar todas';
+                    }
+                }
+
+                function alternarSeleccion(fileId, checked) {
+                    if (checked) {
+                        selectedFileIds.add(fileId);
+                    } else {
+                        selectedFileIds.delete(fileId);
+                    }
+                    const card = document.querySelector(`.thumb-card[data-id="${fileId}"]`);
+                    if (card) {
+                        card.classList.toggle('selected', selectedFileIds.has(fileId));
+                    }
+                    actualizarContadorSeleccion();
+                }
+
+                function alternarSeleccionTodas() {
+                    if (currentFilesCache.length === 0) return;
+                    if (selectedFileIds.size === currentFilesCache.length) {
+                        selectedFileIds.clear();
+                    } else {
+                        currentFilesCache.forEach(f => selectedFileIds.add(f.id));
+                    }
+                    renderizarMiniaturas();
+                }
+
+                function renderizarMiniaturas() {
                     const grid = document.getElementById('thumbsGrid');
                     const title = document.getElementById('thumbsCount');
+                    title.textContent = `Miniaturas en Drive (${currentFilesCache.length})`;
+                    grid.innerHTML = '';
+
+                    if (currentFilesCache.length === 0) {
+                        selectedFileIds.clear();
+                        actualizarContadorSeleccion();
+                        grid.innerHTML = '<div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">No hay imágenes en la carpeta.</div>';
+                        return;
+                    }
+
+                    // Limpiar IDs seleccionados que ya no existan
+                    const idsActuales = new Set(currentFilesCache.map(f => f.id));
+                    Array.from(selectedFileIds).forEach(id => {
+                        if (!idsActuales.has(id)) selectedFileIds.delete(id);
+                    });
+
+                    currentFilesCache.forEach(file => {
+                        const downloaded = esDescargada(file);
+                        const isSelected = selectedFileIds.has(file.id);
+
+                        const card = document.createElement('div');
+                        card.className = `thumb-card ${downloaded ? 'downloaded' : ''} ${isSelected ? 'selected' : ''}`;
+                        card.setAttribute('data-id', file.id);
+                        card.onclick = () => abrirEditor(file);
+
+                        const chk = document.createElement('input');
+                        chk.type = 'checkbox';
+                        chk.className = 'thumb-check';
+                        chk.checked = isSelected;
+                        chk.title = 'Seleccionar para borrar';
+                        chk.onclick = (e) => {
+                            e.stopPropagation();
+                            alternarSeleccion(file.id, chk.checked);
+                        };
+
+                        const img = document.createElement('img');
+                        img.src = `data:${file.mimeType};base64,${file.base64}`;
+                        img.alt = file.originalName;
+
+                        const badge = document.createElement('div');
+                        badge.className = `thumb-badge ${downloaded ? 'badge-downloaded' : 'badge-pending'}`;
+                        badge.textContent = downloaded ? 'Descargada' : 'Pendiente';
+
+                        const label = document.createElement('div');
+                        label.className = 'thumb-name';
+                        label.textContent = file.originalName;
+                        label.title = file.originalName;
+
+                        card.appendChild(chk);
+                        card.appendChild(img);
+                        card.appendChild(badge);
+                        card.appendChild(label);
+                        grid.appendChild(card);
+                    });
+
+                    actualizarContadorSeleccion();
+                }
+
+                async function cargarMiniaturas() {
+                    const grid = document.getElementById('thumbsGrid');
                     const btn = document.getElementById('btnRefreshThumbs');
                     btn.disabled = true;
                     grid.innerHTML = '<div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">Consultando imágenes en Drive...</div>';
 
                     try {
-                        const files = await fetchDriveFiles();
-                        title.textContent = `Miniaturas en Drive (${files.length})`;
-                        grid.innerHTML = '';
-
-                        if (files.length === 0) {
-                            grid.innerHTML = '<div style="grid-column: 1 / -1; font-size: 13px; color: #64748b;">No hay imágenes en la carpeta.</div>';
-                            return;
-                        }
-
-                        files.forEach(file => {
-                            const card = document.createElement('div');
-                            card.className = 'thumb-card';
-                            card.onclick = () => abrirEditor(file);
-
-                            const img = document.createElement('img');
-                            img.src = `data:${file.mimeType};base64,${file.base64}`;
-                            img.alt = file.originalName;
-
-                            const label = document.createElement('div');
-                            label.className = 'thumb-name';
-                            label.textContent = file.originalName;
-                            label.title = file.originalName;
-
-                            card.appendChild(img);
-                            card.appendChild(label);
-                            grid.appendChild(card);
-                        });
+                        await fetchDriveFiles();
+                        renderizarMiniaturas();
                     } catch (err) {
-                        title.textContent = 'Miniaturas en Drive (0)';
+                        document.getElementById('thumbsCount').textContent = 'Miniaturas en Drive (0)';
                         grid.innerHTML = `<div style="grid-column: 1 / -1; font-size: 13px; color: #c92a2a;">Error al cargar miniaturas: ${err.message}</div>`;
                     } finally {
                         btn.disabled = false;
@@ -568,7 +783,7 @@
                             return;
                         }
 
-                        showStatus(`Procesando ${files.length} imágenes...`);
+                        showStatus(`Exportando ${files.length} imágenes a tu PC...`);
                         const nameCountMap = {};
 
                         for (let file of files) {
@@ -598,10 +813,28 @@
                             } else {
                                 descargarArchivoFallback(byteArray, file.mimeType, finalFileName);
                             }
+
+                            marcarComoDescargada(file);
                         }
 
-                        showStatus(`¡Éxito! Se exportaron ${files.length} imágenes a la carpeta local.`);
-                        cargarMiniaturas();
+                        // Copia de respaldo en la segunda carpeta de Drive
+                        showStatus('Guardando copia de respaldo en Drive...');
+                        const backupRes = await fetch(APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                action: 'backupFilesToDrive',
+                                folderUrl: driveUrl
+                            })
+                        });
+                        const backupData = await backupRes.json();
+
+                        if (backupData.status === 'success') {
+                            showStatus(`¡Éxito! Se exportaron ${files.length} imágenes a PC y se respaldaron ${backupData.backedUpCount} en Drive.`);
+                        } else {
+                            showStatus(`Exportadas ${files.length} imágenes a PC, pero falló el respaldo: ${backupData.message}`, true);
+                        }
+
+                        renderizarMiniaturas();
                     } catch (err) {
                         if (err.name === 'AbortError') {
                             showStatus('Selección de carpeta cancelada.', true);
@@ -620,7 +853,45 @@
                         return;
                     }
 
-                    if (!confirm('¿Estás seguro de que deseas eliminar todas las imágenes de la carpeta de Google Drive?')) {
+                    const idsSeleccionados = Array.from(selectedFileIds);
+
+                    // Si hay fotos seleccionadas, borrar únicamente esas
+                    if (idsSeleccionados.length > 0) {
+                        if (!confirm(`¿Estás seguro de que deseas eliminar las ${idsSeleccionados.length} imagen(es) seleccionada(s) de Google Drive?`)) {
+                            return;
+                        }
+
+                        showStatus(`Borrando ${idsSeleccionados.length} imagen(es) seleccionada(s)...`);
+                        document.getElementById('btnDelete').disabled = true;
+
+                        try {
+                            const response = await fetch(APPS_SCRIPT_URL, {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                    action: 'deleteSelectedFiles',
+                                    fileIds: idsSeleccionados
+                                })
+                            });
+
+                            const data = await response.json();
+
+                            if (data.status === 'success') {
+                                selectedFileIds.clear();
+                                showStatus(`Se borraron ${data.deletedCount} imagen(es) seleccionada(s) de Drive.`);
+                                await cargarMiniaturas();
+                            } else {
+                                throw new Error(data.message);
+                            }
+                        } catch (err) {
+                            showStatus(`Error al borrar seleccionadas: ${err.message}`, true);
+                        } finally {
+                            document.getElementById('btnDelete').disabled = false;
+                        }
+                        return;
+                    }
+
+                    // Si no hay selección, borrar todas
+                    if (!confirm('No hay fotos seleccionadas. ¿Estás seguro de que deseas eliminar TODAS las imágenes de la carpeta de Google Drive?')) {
                         return;
                     }
 
@@ -639,8 +910,9 @@
                         const data = await response.json();
 
                         if (data.status === 'success') {
+                            selectedFileIds.clear();
                             showStatus(`Se borraron ${data.deletedCount} imágenes de la carpeta de Drive.`);
-                            cargarMiniaturas();
+                            await cargarMiniaturas();
                         } else {
                             throw new Error(data.message);
                         }
@@ -719,39 +991,68 @@
                     btnApply.style.display = 'inline-block';
                 }
 
-                // Arrastrar caja de recorte
-                (function initCropDrag() {
-                    let dragging = false;
-                    let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+                (function initCropControls() {
+                    let mode = null;
+                    let startX = 0, startY = 0;
+                    let origLeft = 0, origTop = 0, origWidth = 0, origHeight = 0;
 
-                    document.addEventListener('mousedown', (e) => {
-                        const box = document.getElementById('cropBox');
-                        if (e.target === box && cropModeActive) {
-                            dragging = true;
-                            startX = e.clientX;
-                            startY = e.clientY;
-                            origLeft = parseInt(box.style.left || '0', 10);
-                            origTop = parseInt(box.style.top || '0', 10);
-                            e.preventDefault();
+                    function getClientPoint(e) {
+                        if (e.touches && e.touches.length > 0) {
+                            return { x: e.touches[0].clientX, y: e.touches[0].clientY };
                         }
-                    });
+                        return { x: e.clientX, y: e.clientY };
+                    }
 
-                    document.addEventListener('mousemove', (e) => {
-                        if (!dragging) return;
+                    function onStart(e) {
+                        if (!cropModeActive) return;
+                        const box = document.getElementById('cropBox');
+                        const handle = document.getElementById('cropResizeHandle');
+                        if (e.target !== box && e.target !== handle) return;
+
+                        const pt = getClientPoint(e);
+                        startX = pt.x;
+                        startY = pt.y;
+                        origLeft = parseInt(box.style.left || '0', 10);
+                        origTop = parseInt(box.style.top || '0', 10);
+                        origWidth = box.offsetWidth;
+                        origHeight = box.offsetHeight;
+                        mode = (e.target === handle) ? 'resize' : 'move';
+                        e.preventDefault();
+                    }
+
+                    function onMove(e) {
+                        if (!mode) return;
+                        const pt = getClientPoint(e);
+                        const dx = pt.x - startX;
+                        const dy = pt.y - startY;
                         const box = document.getElementById('cropBox');
                         const img = document.getElementById('editorPreviewImg');
-                        const maxLeft = Math.max(0, img.clientWidth - box.offsetWidth);
-                        const maxTop = Math.max(0, img.clientHeight - box.offsetHeight);
 
-                        const nextLeft = Math.min(maxLeft, Math.max(0, origLeft + (e.clientX - startX)));
-                        const nextTop = Math.min(maxTop, Math.max(0, origTop + (e.clientY - startY)));
-                        box.style.left = nextLeft + 'px';
-                        box.style.top = nextTop + 'px';
-                    });
+                        if (mode === 'move') {
+                            const maxLeft = Math.max(0, img.clientWidth - box.offsetWidth);
+                            const maxTop = Math.max(0, img.clientHeight - box.offsetHeight);
+                            box.style.left = Math.min(maxLeft, Math.max(0, origLeft + dx)) + 'px';
+                            box.style.top = Math.min(maxTop, Math.max(0, origTop + dy)) + 'px';
+                        } else if (mode === 'resize') {
+                            const maxWidth = Math.max(40, img.clientWidth - origLeft);
+                            const maxHeight = Math.max(40, img.clientHeight - origTop);
+                            box.style.width = Math.min(maxWidth, Math.max(40, origWidth + dx)) + 'px';
+                            box.style.height = Math.min(maxHeight, Math.max(40, origHeight + dy)) + 'px';
+                        }
+                        e.preventDefault();
+                    }
 
-                    document.addEventListener('mouseup', () => {
-                        dragging = false;
-                    });
+                    function onEnd() {
+                        mode = null;
+                    }
+
+                    document.addEventListener('mousedown', onStart);
+                    document.addEventListener('mousemove', onMove);
+                    document.addEventListener('mouseup', onEnd);
+
+                    document.addEventListener('touchstart', onStart, { passive: false });
+                    document.addEventListener('touchmove', onMove, { passive: false });
+                    document.addEventListener('touchend', onEnd);
                 })();
 
                 function aplicarRecorte() {
@@ -805,8 +1106,9 @@
                         const data = await response.json();
                         if (data.status !== 'success') throw new Error(data.message);
 
+                        marcarComoPendiente(activeFileObj);
                         cerrarEditor();
-                        showStatus('Imagen actualizada en Google Drive.');
+                        showStatus('Imagen actualizada en Google Drive (marcada como pendiente de exportar).');
                         await cargarMiniaturas();
                     } catch (err) {
                         alert('Error al guardar en Drive: ' + err.message);
@@ -834,6 +1136,7 @@
                         const data = await response.json();
                         if (data.status !== 'success') throw new Error(data.message);
 
+                        selectedFileIds.delete(activeFileObj.id);
                         cerrarEditor();
                         showStatus('Imagen eliminada de Google Drive.');
                         await cargarMiniaturas();
